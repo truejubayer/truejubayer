@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভর্তি পরীক্ষার কাউন্টডাউন ও স্ট্যাটাস</title>
+    <style>
+        /* সাধারণ পেজ ডিজাইন */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            color: #1a3b5d;
+        }
+
+        #live-clock-status {
+            font-size: 14px;
+            color: #555;
+            background: #eef3f8;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* টেবিল ডিজাইন */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        th, td {
+            border: 1px solid #dcdcdc;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1a3b5d;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fbfd;
+        }
+
+        /* কলাম অনুযায়ী রঙ */
+        .uni-name {
+            text-align: left;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .countdown-box {
+            font-weight: bold;
+            color: #0d6efd;
+            font-family: monospace;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .status-applied {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .status-warning {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .status-normal {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .admit-done {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .admit-pending {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .guide-note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+            background: #f8f9fa;
+            padding: 12px;
+            border-left: 4px solid #1a3b5d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>বিশ্ববিদ্যালয় ভর্তি পরীক্ষা ট্র্যাকার ও কাউন্টডাউন</h1>
+        <div id="live-clock-status">অনলাইন সময় লোড হচ্ছে...</div>
+    </header>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>বিশ্ববিদ্যালয়</th>
+                    <th>পরীক্ষার তারিখ</th>
+                    <th>বাকি সময় (কাউন্টডাউন)</th>
+                    <th>অবস্থা</th>
+                    <th>Admit Card Status</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- =====================================================================
+                     নির্দেশিকা: 
+                     ১. নতুন পরীক্ষা যোগ করতে নিচের যেকোনো একটি <tr>...</tr> ব্লক কপি করে পেস্ট করো।
+                     ২. কাউন্টডাউন ঠিক রাখতে data-exam-time="YYYY-MM-DDTHH:MM:SS+06:00" অংশটি পরিবর্তন করো।
+                        (যেমন: ২০২৬ সালের ১২ ডিসেম্বর সকাল ১১টার জন্য "2026-12-12T11:00:00+06:00")
+                     ৩. তারিখ নির্ধারিত না থাকলে data-exam-time="" ফাঁকা রাখো।
+                ====================================================================== -->
+
+                <!-- ১. ঢাকা বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2026-12-12T11:00:00+06:00">
+                    <td class="uni-name">ঢাকা বিশ্ববিদ্যালয় (DU)</td>
+                    <td>১২ ডিসেম্বর ২০২৬</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-applied">আবেদন করেছি</td>
+                    <td class="admit-done">DOWNLOADED</td>
+                </tr>
+
+                <!-- ২. জগন্নাথ বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2027-01-01T11:00:00+06:00">
+                    <td class="uni-name">জগন্নাথ বিশ্ববিদ্যালয় (JnU)</td>
+                    <td>১ জানুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-applied">আবেদন করেছি</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৩. চট্টগ্রাম বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2027-01-02T11:00:00+06:00">
+                    <td class="uni-name">চট্টগ্রাম বিশ্ববিদ্যালয় (CU)</td>
+                    <td>২ জানুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-normal">১০ ডিসেম্বর আবেদন শুরু</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৪. কৃষি গুচ্ছ -->
+                <tr data-exam-time="2027-01-02T11:00:00+06:00">
+                    <td class="uni-name">কৃষি গুচ্ছ</td>
+                    <td>২ জানুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-warning">Have to pay before Dec 15</td>
+                    <td class="admit-pending">-</td>
+                </tr>
+
+                <!-- ৫. জাহাঙ্গীরনগর বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2027-01-10T10:00:00+06:00">
+                    <td class="uni-name">জাহাঙ্গীরনগর বিশ্ববিদ্যালয় (JU)</td>
+                    <td>১০ জানুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-applied">আবেদন করেছি (D unit এ করা বাকি)</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৬. SUST -->
+                <tr data-exam-time="2027-01-18T11:00:00+06:00">
+                    <td class="uni-name">SUST</td>
+                    <td>১৮ জানুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-normal">-</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৭. খুলনা বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2027-02-04T11:00:00+06:00">
+                    <td class="uni-name">খুলনা বিশ্ববিদ্যালয় (KU)</td>
+                    <td>৪ এবং ৫ ফেব্রুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-normal">Not found</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৮. রাজশাহী বিশ্ববিদ্যালয় -->
+                <tr data-exam-time="2027-02-13T11:00:00+06:00">
+                    <td class="uni-name">রাজশাহী বিশ্ববিদ্যালয় (RU)</td>
+                    <td>১৩ ফেব্রুয়ারি ২০২৭</td>
+                    <td class="countdown-box">হিসেব হচ্ছে...</td>
+                    <td class="status-applied">আবেদন করেছি</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+                <!-- ৯. GST (তারিখ এখনো নির্ধারিত নয়) -->
+                <tr data-exam-time="">
+                    <td class="uni-name">GST</td>
+                    <td>তারিখ প্রকাশিত হয়নি</td>
+                    <td class="countdown-box">অপেক্ষমান</td>
+                    <td class="status-normal">-</td>
+                    <td class="admit-pending">Not downloaded</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="guide-note">
+        <strong>নোট:</strong> এই কোডে পরীক্ষার সময় ডিফল্টভাবে সকাল ১১:০০ টা (<code>11:00:00+06:00</code>) সেট করা আছে। তোমার অ্যাডমিট কার্ডের সঠিক সময় অনুযায়ী HTML ফাইলের <code>data-exam-time</code> অংশটি পরিবর্তন করে নিও।
+    </div>
+</div>
+
+<script>
+    // অনলাইন সময় ও লোকাল সময়ের মধ্যে পার্থক্য (Offset) রাখার ভেরিয়েবল
+    let timeOffset = 0;
+    let timeSourceText = "ডিভাইসের সময় অনুযায়ী চলছে";
+
+    // ইংরেজি সংখ্যাকে বাংলায় রূপান্তর করার ফাংশন
+    function toBanglaNumber(number) {
+        const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return number.toString().replace(/\d/g, digit => banglaDigits[digit]);
+    }
+
+    // অনলাইন থেকে লাইভ সময় (Asia/Dhaka) সংগ্রহ করার ফাংশন
+    async function syncOnlineTime() {
+        const statusElement = document.getElementById('live-clock-status');
+        try {
+            // প্রাইমারি API: TimeAPI.io
+            const response = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=Asia/Dhaka');
+            if (!response.ok) throw new Error('API Error');
+            const data = await response.json();
+            
+            // সার্ভারের সময় এবং লোকাল পিসির সময়ের পার্থক্য বের করা
+            const serverTime = new Date(data.dateTime + "+06:00").getTime();
+            const localTime = Date.now();
+            timeOffset = serverTime - localTime;
+            timeSourceText = "অনলাইন লাইভ সময় (ঢাকা)";
+        } catch (error) {
+            try {
+                // ব্যাকআপ API: WorldTimeAPI
+                const backupRes = await fetch('https://worldtimeapi.org/api/timezone/Asia/Dhaka');
+                const backupData = await backupRes.json();
+                const serverTime = new Date(backupData.datetime).getTime();
+                timeOffset = serverTime - Date.now();
+                timeSourceText = "অনলাইন লাইভ সময় (ঢাকা)";
+            } catch (err) {
+                // ইন্টারনেট না থাকলে লোকাল সময় ব্যবহার করবে
+                timeOffset = 0;
+                timeSourceText = "অফলাইন (ডিভাইসের সময়)";
+            }
+        }
+    }
+
+    // প্রতি সেকেন্ডে কাউন্টডাউন আপডেট করার ফাংশন
+    function updateAllCountdowns() {
+        // বর্তমান আসল সময় (অনলাইন অফসেট যোগ করে)
+        const now = Date.now() + timeOffset;
+        
+        // হেডারে বর্তমান লাইভ সময় দেখানো
+        const currentDateObj = new Date(now);
+        const formattedClock = currentDateObj.toLocaleTimeString('bn-BD', {
+            timeZone: 'Asia/Dhaka',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        document.getElementById('live-clock-status').innerText = `${timeSourceText}: ${formattedClock}`;
+
+        // টেবিলের প্রতিটি সারি (Row) চেক করে কাউন্টডাউন বসানো
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const examTimeStr = row.getAttribute('data-exam-time');
+            const displayCell = row.querySelector('.countdown-box');
+
+            // যদি তারিখ ফাঁকা থাকে (যেমন GST)
+            if (!examTimeStr || examTimeStr.trim() === "") {
+                displayCell.innerText = "তারিখ নির্ধারিত নয়";
+                displayCell.style.color = "#6c757d";
+                return;
+            }
+
+            const examTimestamp = new Date(examTimeStr).getTime();
+            const distance = examTimestamp - now;
+
+            // পরীক্ষা শেষ হয়ে গেলে
+            if (distance < 0) {
+                displayCell.innerText = "পরীক্ষা সম্পন্ন হয়েছে";
+                displayCell.style.color = "#198754";
+                return;
+            }
+
+            // দিন, ঘণ্টা, মিনিট, সেকেন্ড হিসেব
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // ফলাফল বাংলা সংখ্যায় দেখানো
+            displayCell.innerText = `${toBanglaNumber(days)} দিন ${toBanglaNumber(hours)} ঘণ্টা ${toBanglaNumber(minutes)} মি. ${toBanglaNumber(seconds)} সে.`;
+        });
+    }
+
+    // পেজ লোড হলে প্রথমে অনলাইন সময় আনবে এবং প্রতি ১ সেকেন্ড পরপর আপডেট করবে
+    syncOnlineTime().then(() => {
+        updateAllCountdowns();
+        setInterval(updateAllCountdowns, 1000);
+    });
+</script>
+
+</body>
+</html>
